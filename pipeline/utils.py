@@ -1,0 +1,20 @@
+import numpy as np
+import pandas as pd
+from pathlib import Path
+from config import COMPOUND_LIST_FILE
+
+
+def distance_km(lat1, lon1, lat2, lon2):
+    # haversine: afstand tussen twee punten op aarde
+    r = 6371
+    p1, p2 = np.radians(lat1), np.radians(lat2)
+    dlat, dlon = p2 - p1, np.radians(lon2) - np.radians(lon1)
+    a = np.sin(dlat/2)**2 + np.cos(p1)*np.cos(p2)*np.sin(dlon/2)**2
+    return 2 * r * np.arcsin(np.sqrt(a))
+
+
+
+COMPOUND_LIST_PATH = Path(__file__).parent / COMPOUND_LIST_FILE
+
+def get_compound_list(n=5):
+    return pd.read_csv(COMPOUND_LIST_PATH).iloc[:n, 1].tolist()
