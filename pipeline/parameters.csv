@@ -1,0 +1,428 @@
+,Parameter.Code,Parameter.Omschrijving
+6374,GEUR,Geur
+7079,KLEUR,Kleur
+13171,Gd,gadolinium
+13768,GR,Gloeirest
+14493,Corg,koolstof organisch
+15184,NKj,stikstof Kjeldahl
+16166,Ntot,stikstof totaal
+16675,Cl,chloride
+17380,Fe,ijzer
+17733,SO4,sulfaat
+18206,NH4,ammonium
+19342,NO2,nitriet
+20391,NO3,nitraat
+21793,sNO3NO2,som nitraat en nitriet
+23163,Ca,calcium
+25675,HCO3,waterstofcarbonaat
+25962,K,kalium
+26322,Mg,magnesium
+26677,Na,natrium
+27219,O2,zuurstof
+28848,OS,Onopgeloste stoffen
+29819,TOC,totaal organisch koolstof
+30359,Ptot,fosfor totaal
+31759,PO4,fosfaat
+33192,SiO2,siliciumdioxide
+34100,DC4ySn,dibutyltin (kation)
+34352,DFySn,difenyltin (kation)
+34555,HBCD,"som HBCD (technisch mengsel, niet-gespecif. broom-posities)"
+34650,T4C4ySn,tetrabutyltin
+34840,TC4ySn,tributyltin (kation)
+35251,MC4ySn,monobutyltin (kation)
+35285,MFySn,monofenyltin (kation)
+36278,sVOX,som vluchtige organische halogeenverbindingen
+36510,Ag,zilver
+36719,Al,aluminium
+36912,As,arseen
+37333,B,boor
+37551,Ba,barium
+37747,Be,beryllium
+37971,Cd,cadmium
+38421,Ce,cerium
+38496,Co,kobalt
+38738,Cr,chroom
+39149,Cs,cesium
+39340,Cu,koper
+39803,Dy,dysprosium
+39885,Er,erbium
+39967,Eu,europium
+40049,Ga,gallium
+40284,Hf,hafnium
+40341,Hg,kwik
+40797,Ho,holmium
+40878,In,indium
+40960,La,lanthaan
+41035,Li,lithium
+41263,Lu,lutetium
+41349,Mn,mangaan
+41609,Mo,molybdeen
+41828,Nb,niobium
+41910,Nd,neodymium
+41987,Ni,nikkel
+42422,Pb,lood
+42871,Pr,praseodymium
+42952,Pt,platina
+43027,Rb,rubidium
+43220,Sb,antimoon
+43467,Sc,scandium
+43544,Se,seleen
+43791,Sm,samarium
+43866,Sn,tin
+44076,Sr,strontium
+44279,Ta,tantalium
+44363,Tb,terbium
+44438,Te,tellurium
+44657,Th,thorium
+44732,Ti,titaan
+44944,Tl,thallium
+45163,Tm,thulium
+45238,U,uranium
+45450,V,vanadium
+45696,W,wolfraam
+45778,Y,yttrium
+45860,Yb,ytterbium
+45937,Zn,zink
+46432,Zr,zirkonium
+46563,111TClC2a,"1,1,1-trichloorethaan"
+46805,1122T4ClC2a,"1,1,2,2-tetrachloorethaan"
+47012,112TClC2a,"1,1,2-trichloorethaan"
+47149,11ClPF3OUdS,11-chlooreicosafluor-3-oxaundecaan-1-sulfonzuur
+47311,11DClC2a,"1,1-dichloorethaan"
+47513,11DClC2e,"1,1-dichlooretheen"
+47733,123TC1yBen,"1,2,3-trimethylbenzeen"
+47889,123TClBen,"1,2,3-trichloorbenzeen"
+48130,123TClC3a,"1,2,3-trichloorpropaan"
+48376,124TC1yBen,"1,2,4-trimethylbenzeen"
+48540,124TClBen,"1,2,4-trichloorbenzeen"
+48803,12DClBen,"1,2-dichloorbenzeen"
+49063,12DClC2a,"1,2-dichloorethaan"
+49339,12DClC3a,"1,2-dichloorpropaan"
+49576,12xyln,"1,2-xyleen"
+49809,135TC1yBen,"1,3,5-trimethylbenzeen"
+49969,135TClBen,"1,3,5-trichloorbenzeen"
+50255,13DClBen,"1,3-dichloorbenzeen"
+50498,13DClC3a,"1,3-dichloorpropaan"
+50687,14DClBen,"1,4-dichloorbenzeen"
+50964,1C3yBen,1-propylbenzeen
+51290,2255T4C4yT4H,"2,2,5,5,-tetramethyl-tetrahydrofuran"
+51464,2345T4ClFol,"2,3,4,5-tetrachloorfenol"
+51830,234TClFol,"2,3,4-trichloorfenol"
+52195,235TClFol,"2,3,5-trichloorfenol"
+52408,236TClFol,"2,3,6-trichloorfenol"
+52640,23DClFol,"2,3-dichloorfenol"
+52924,245T,"2,4,5-trichloorfenoxyazijnzuur"
+53193,245TClFol,"2,4,5-trichloorfenol"
+53461,245TP,"2,4,5-trichloorfenoxypropionzuur"
+53719,246TClFol,"2,4,6-trichloorfenol"
+54008,24D,"2,4-dichloorfenoxyazijnzuur"
+54268,24DB,"2,4-dichloorfenoxyboterzuur"
+54471,24DDD,"2,4'-dichloordifenyldichloorethaan"
+54643,24DDE,"2,4'-dichloordifenyldichlooretheen"
+54874,24DDT,"2,4'-dichloordifenyltrichloorethaan"
+55223,24DNO2Fol,"2,4-dinitrofenol"
+55409,24DP,"2,4-dichloorfenoxypropionzuur"
+55755,26DClFol,"2,6-dichloorfenol"
+56020,2C2yTol,2-ethyltolueen
+56093,2C4ol,2-butanol
+56111,2C4on,2-butanon (MEK)
+56268,2ClFol,2-chloorfenol
+56499,2ClTol,2-chloortolueen
+56735,2PFC6yC2a1sf,6:2 fluortelomeersulfonzuur
+56894,345TClFol,"3,4,5-trichloorfenol"
+57127,34DClFol,"3,4-dichloorfenol"
+57375,35DClFol,"3,5-dichloorfenol"
+57638,3C2yTol,3-ethyltolueen
+57846,3ClC3e,3-chloorpropeen
+58035,3ClFol,3-chloorfenol
+58261,3ClTol,3-chloortolueen
+58460,44DDD,"4,4'-dichloordifenyldichloorethaan"
+58796,44DDE,"4,4'-dichloordifenyldichlooretheen"
+59134,44DDT,"4,4'-dichloordifenyltrichloorethaan"
+59505,4C2yTol,4-ethyltolueen
+59599,4C9yFol,4-nonylfenol
+59700,4ClAn,4-chlooraniline
+59888,4ClFol,4-chloorfenol
+60085,4ttC8yFol,4-tertiair-octylfenol
+60289,9-Cl-PF3ONS,9-chloorhexadecaanfluor-3-oxanon-1-sulfonzuur
+60447,abmtne,abamectine
+60839,acnfn,aclonifen
+61172,actn,aceton
+61279,aedsfn,alfa-endosulfan
+61834,aHCH,alfa-hexachloorcyclohexaan
+62439,alCl,alachloor
+62768,aldn,aldrin
+63359,Ant,antraceen
+64096,atzne,atrazine
+64991,BaA,benzo(a)antraceen
+65353,BaP,benzo(a)pyreen
+65662,BbF,benzo(b)fluorantheen
+66095,bedsfn,beta-endosulfan
+66356,Ben,benzeen
+66615,bentzn,bentazon
+66925,bfnx,bifenox
+67082,BghiPe,benzo(ghi)peryleen
+67376,bHCH,beta-hexachloorcyclohexaan
+67936,BkF,benzo(k)fluorantheen
+68403,c12DClC2e,"cis-1,2-dichlooretheen"
+68601,c13DClC3e,"cis-1,3-dichloorpropeen"
+68701,C1yAoC3yHxSA,N-[3-(Dimethylamino)Propyl]Tridecafluorhexaansulfonamide
+68739,C1yazfs,methylazinfos
+69106,C1ymsfrn,methyl-metsulfuron
+69314,C1ymtclt,methylmethacrylaat
+69416,C1yprmfs,methylpirimifos
+69663,C1yprton,methylparathion
+69839,C1yttC4yEtr,methyl-tertiair-butylether
+69945,C2yazfs,ethylazinfos
+70283,C2yBen,ethylbenzeen
+70452,C2yClprfs,ethylchloorpyrifos
+70788,C2yprton,ethylparathion
+71944,CFK113,"1,1,2-trichloor-1,2,2-trifluorethaan"
+72038,cHCH,gamma-hexachloorcyclohexaan (lindaan)
+72453,CHLFa,chlorofyl-a
+73287,cHpClepO,cis-heptachloorepoxide
+73706,Chr,chryseen
+74259,ClBen,chloorbenzeen
+74483,Clbmrn,chloorbromuron
+74772,ClC2e,chlooretheen (vinylchloride)
+74887,Clfvfs,chloorfenvinfos
+75223,Clidzn,chloridazon
+75718,Cloxrn,chlooroxuron
+76103,Cltlrn,chloortoluron
+76929,CoxC1yTC8yOH,6:2 fluortelomeer sulfonamide alkylbetaïne
+78126,cumfs,cumafos
+78462,cumn,cumeen
+78668,cycC6a,cyclohexaan
+78849,cypmtn,cypermethrin
+78965,Daznn,diazinon
+79219,DBahAnt,"dibenzo(a,h)antraceen"
+79577,DBrC1a,dibroommethaan
+79721,DBrClC1a,dibroomchloormethaan
+79894,DC1oxC1a,dimethoxymethaan
+80049,DC1yDS,dimethyldisulfide
+80332,DccPeDen,dicyclopentadieen
+80422,Dcfl,dicofol
+80599,DClBrC1a,dichloorbroommethaan
+80768,DClC1a,dichloormethaan
+81058,DClvs,dichloorvos
+81493,DEHP,bis(2-ethylhexyl)ftalaat (DEHP)
+81682,demtnS,demeton-S
+81773,desC2yatzne,desethylatrazine
+82163,dHCH,delta-hexachloorcyclohexaan
+82395,DiC3yEtr,diisopropylether
+82545,dieldn,dieldrin
+82859,Dmtat,dimethoaat
+83193,dmtn,deltamethrin
+83298,DmtnmdP,dimethenamid-P
+83596,DNOC,"4,6-dinitro-o-cresol"
+83800,Dnsb,dinoseb
+84003,Dntb,dinoterb
+84206,dodne,dodine
+84407,DONA,"4,8-dioxa-3H-perfluornonaanzuur"
+84565,Dsftn,disulfoton
+84729,Durn,diuron
+85232,endn,endrin
+85547,epClhdne,epichloorhydrine
+85784,esfvlrt,esfenvaleraat
+86015,EtFOSAA,N-ethyl-perfluoroctaan sulfonamidoazijnzuur
+86172,etpfs,ethoprofos
+86434,Fen,fenantreen
+86763,fenamfs,fenamifos
+87059,feNO2ton,fenitrothion
+87176,fenOxcb,fenoxycarb
+87479,fenton,fenthion
+88083,Flu,fluorantheen
+88691,FRD-903,perfluor-2-propoxypropaanzuur
+89374,HCB,hexachloorbenzeen
+89725,heptnfs,heptenofos
+90520,HpCl,heptachloor
+90899,H-PFC10asfzr,8:2 fluortelomeersulfonzuur
+91002,H-PFC12asfzr,10:2 fluortelomeersulfonzuur
+91054,H-PFC6asfzr,4:2 fluortelomeersulfonzuur
+91152,HxClbtDen,hexachloorbutadieen
+91514,HxClC2a,hexachloorethaan
+91772,idn,isodrin
+92043,imdcpd,imidacloprid
+92495,InP,"indeno(1,2,3-cd)pyreen"
+92821,iptrn,isoproturon
+93202,irgrl,irgarol
+93839,lcyhltn,lambda-cyhalothrin
+94288,linrn,linuron
+94642,L_PFBS,perfluorbutaansulfonzuur
+94768,L_PFDS,perfluordecaansulfonzuur
+94893,L_PFHpS,perfluorheptaansulfonzuur
+94988,L_PFHxS,perfluorhexaansulfonzuur
+95113,L_PFOS,perfluor-1-octaansulfonaat (lineair)
+95320,malton,malathion
+95603,MCPA,2-methyl-4-chloorfenoxyazijnzuur
+95866,MCPB,2-methyl-4-chloorfenoxyboterzuur
+96130,MCPP,mecoprop
+96416,metbmrn,metobromuron
+96660,metbtazrn,metabenzthiazuron
+97094,metlCl,metolachloor
+97506,metxrn,metoxuron
+97746,mevfs,mevinfos
+98055,Mlnrn,monolinuron
+98402,mmtn,metamitron
+99176,monrn,monuron
+99412,mzCl,metazachloor
+99640,Naf,naftaleen
+99995,NC1yPFC4asfA,N-methylperfluorbutaansulfonamide
+100624,N-MeFOSAA,N-methyl-perfluoroctaan sulfonamidoazijnzuur
+101596,PBDE100,"2,2',4,4',6-pentabroomdifenylether"
+101865,PBDE138,"2,2',3,4,4',5'-hexabroomdifenylether"
+102103,PBDE153,"2,2',4,4',5,5'-hexabroomdifenylether"
+102372,PBDE154,"2,2',4,4',5,6'-hexabroomdifenylether"
+102607,PBDE209,"2,2',3,3',4,4',5,5',6,6'-decabroomdiphenylether"
+102743,PBDE28,"2,4,4'-tribroomdifenylether"
+103011,PBDE47,"2,2',4,4'-tetrabroomdifenylether"
+103280,PBDE49,"2,2',4,5'-tetrabroomdifenylether"
+103518,PBDE85,"2,2',3,4,4'-pentabroomdifenylether"
+103756,PBDE99,"2,2',4,4',5-pentabroomdifenylether"
+103974,PCB101,"2,2',4,5,5'-pentachloorbifenyl"
+104226,PCB118,"2,3',4,4',5-pentachloorbifenyl"
+104450,PCB138,"2,2',3,4,4',5'-hexachloorbifenyl"
+104702,PCB153,"2,2',4,4',5,5'-hexachloorbifenyl"
+104954,PCB180,"2,2',3,4,4',5,5'-heptachloorbifenyl"
+105204,PCB28,"2,4,4'-trichloorbifenyl"
+105332,PCB52,"2,2',5,5'-tetrachloorbifenyl"
+105624,PeClBen,pentachloorbenzeen
+105876,PeClFol,pentachloorfenol
+106218,PF1DSA,Perfluordecaansulfonamide
+106257,PFBA,perfluorbutaanzuur
+106391,PFC4asfAd,perfluorbutaansulfonamide
+106434,PFC5asfzr,perfluorpentaansulfonzuur
+106528,PFC9asfzr,perfluornonaansulfonzuur
+106623,PFDA,perfluordecaanzuur
+106752,PFdC1yDOxazr,"Perfluor-2,5-dimethyl-3,6-dioxanonaanzuur"
+106799,PFDHpA,"perfluor-3,6-dioxaheptaanzuur"
+106842,PFDoA,perfluordodecaanzuur
+106958,PFEES,perfluor(2-ethoxyethaan)sulfonzuur
+107002,PFHpA,perfluorheptaanzuur
+107128,PFHxA,perfluorhexaanzuur
+107262,PFHxSA,perfluorhexaansulfonamide
+107314,PFMBA,perfluor-4-methoxybutaanzuur
+107366,PFMPrA,perfluor-3-methoxypropaanzuur
+107410,PFNA,perfluornonaanzuur
+107536,PFOA,perfluoroctaanzuur
+107663,PFOSA,perfluoroctaansulfonamide
+107758,PFPA,perfluorpentaanzuur
+107904,PFTDA,perfluortridecaanzuur
+108030,PFTeDA,perfluortetradecaanzuur
+108156,PFUdA,perfluorundecaanzuur
+108381,pirmcb,pirimicarb
+108886,promtne,prometryne
+108964,propcnzl,propiconazol (som cis- en trans-)
+109285,propzne,propazine
+109650,Pyr,pyreen
+109969,pyrazfs,pyrazofos
+110177,pyrdbn,pyridaben
+110402,pyrpxfn,pyriproxyfen
+110610,quinoxfn,quinoxyfen
+111069,s1314xyln,"som 1,3- en 1,4-xyleen"
+111227,s23x6T4ClFol,"som 2,3,4,6- en 2,3,5,6-tetrachloorfenol"
+111339,s2425DClFol,"som 2,4- en 2,5-dichloorfenol"
+111509,s34C2yTol,som 3- en 4-ethyltolueen
+111565,s4C9yFol,som 4-nonylfenol-isomeren (vertakt)
+112049,sBbjF,som benzo(b)fluorantheen en benzo(j)fluorantheen
+112261,sC10C13Clakn,som C10-C13-chlooralkanen
+112315,sChER,som cholinesteraseremmers
+112496,sDDX4,"som 2,4'-DDT, 4,4'-DDT, 4,4'-DDD en 4,4'-DDE"
+112817,sF16C10ezr,Som hexadecafluor-2-deceenzuur-isomeren 
+113162,simzne,simazine
+113981,sPCB2831,som PCB28 en PCB31
+114435,styrn,styreen
+114771,sverttPFHxS,som vertakte perfluorhexaansulfonzuur-isomeren
+114864,sverttPFOS,som vertakte perfluoroctaansulfonzuur-isomeren
+115081,t12DClC2e,"trans-1,2-dichlooretheen"
+115278,t13DClC3e,"trans-1,3-dichloorpropeen"
+115459,T4ClC1a,tetrachloormethaan (tetra)
+115673,T4ClC2a,tetrachloorethaan
+115797,T4ClC2e,tetrachlooretheen (per)
+116220,Tazfs,triazofos
+116570,TBrC1a,tribroommethaan
+116734,TC4yPO4,tributylfosfaat
+116940,TClC1a,trichloormethaan (chloroform)
+117212,TClC2e,trichlooretheen (tri)
+117751,tefbzrn,teflubenzuron
+117927,teldn,telodrin
+118060,terbtn,terbutrin
+118269,terC4yazne,terbutylazine
+118691,Tfrlne,trifluraline
+118853,TFyPO4,trifenylfosfaat
+118935,TFySn,trifenyltin (kation)
+119239,thiacpd,thiacloprid
+119363,tHpClepO,trans-heptachloorepoxide
+120363,Tol,tolueen
+120523,tolcfsC1y,tolclofos-methyl
+120891,ttC4yBen,tertiair-butylbenzeen
+140608,DS,Droge stof
+140777,GV,Gloeiverlies
+141690,VET,Vet
+160064,AcNe,acenafteen
+160165,AcNy,acenaftyleen
+161505,BeP,benzo(e)pyreen
+161715,Bi,bismut
+163281,Fle,fluoreen
+163638,Ge,germanium
+164246,minrlole,minerale olie
+165846,Stot,zwavel totaal
+166733,26ClF12C6oxT,"2(6chloor-dodecafluorhexoxy)-tetrafluorethaansulfonaat,Kzout"
+166785,4-PFECHS,perfluor-4-ethylcyclohexaansulfonzuur
+166805,82FTUCA,8:2 fluortelomeer onverzadigd carbonzuur
+166855,ADONA,"ammonium 4,8-dioxa-3H-perfluornonanoaat"
+166876,bisPFC10yPO4,8:2 fluortelomeer fosfaat diester
+166896,cF16C10ezr,cis-hexadecafluor-2-deceenzuur
+166947,EtFOSA,N-ethyl perfluoroctaansulfonamide
+166988,EtFOSE,N-ethyl-perfluoroctaan sulfonamidoethanol
+167008,FC1oxOaEsrO,"2,2-Difluor-2-[{2,2,4,5-tetrafluor-5-(trifluormethoxy)-1,3-dioxolan-4-yl}oxy]azijnzuur"
+167138,HPFHpA,7H-perfluorheptaanzuur
+167159,H-PFUdA,8:3 fluortelomeer carbonzuur
+167334,MeFBSAA,N-methyl-perfluorbutaan sulfonamidoazijnzuur
+167354,MeFOSA,N-methyl perfluoroctaansulfonamide
+167374,MeFOSE,N-methyl-perfluoroctaan sulfonamidoethanol
+167435,PF37DC1yOA,"perfluor-3,7-dimethyloctaanzuur"
+167487,PFC16azr,perfluorhexadecaanzuur
+167508,PFC18azr,perfluoroctadecaanzuur
+167691,PFDoAS,perfluordodecaansulfonzuur
+167916,PFOS,perfluoroctaansulfonzuur
+168090,PFUdAS,perfluorundecaansulfonzuur
+168131,slinvertPFOA,som lineair en vertakte perfluoroctaanzuur
+168151,slinvertPFOS,som lineair en vertakte perfluoroctaansulfonzuur
+168201,sverttPFOA,som vertakte perfluoroctaanzuur-isomeren
+181056,PCB105,"2,3,3',4,4'-pentachloorbifenyl"
+181224,PCB126,"3,3',4,4',5-pentachloorbifenyl"
+181437,PCB156,"2,3,3',4,4',5-hexachloorbifenyl"
+181543,PCB169,"3,3',4,4',5,5'-hexachloorbifenyl"
+181945,PCB77,"3,3',4,4'-tetrachloorbifenyl"
+182402,sPCB138163,som PCB138 en PCB163
+182530,1234T4ClBen,"1,2,3,4-tetrachloorbenzeen"
+182551,1235T4ClBen,"1,2,3,5-tetrachloorbenzeen"
+182593,1245T4ClBen,"1,2,4,5-tetrachloorbenzeen"
+184057,1Cl2NO2Ben,1-chloor-2-nitrobenzeen
+184137,1Cl3NO2Ben,1-chloor-3-nitrobenzeen
+184221,1Cl4NO2Ben,1-chloor-4-nitrobenzeen
+184301,23DClNO2Ben,"2,3-dichloornitrobenzeen"
+184360,24DClNO2Ben,"2,4-dichloornitrobenzeen"
+184755,25DClNO2Ben,"2,5-dichloornitrobenzeen"
+184814,34DClNO2Ben,"3,4-dichloornitrobenzeen"
+185757,cCldn,cis-chloordaan
+186453,endsfSO4,endosulfansulfaat
+187405,PBDE183,"2,2',3,4,4',5',6-heptabroomdifenylether"
+187438,PBDE185,"1,2,3,4,5-pentabroom-6-(2,5-dibroomfenoxy)benzeen"
+187599,PBDE51,"2,2',4,6'-tetrabroomdifenylether"
+187632,PBDE66,"2,3',4,4'-tetrabroomdifenylether"
+187665,PBDE71,"2,3',4',6-tetrabroomdifenylether"
+189453,sCldn,som chloordaan (som cis- en trans-)
+189499,sDDD,"som 2,4'- en 4,4'-DDD"
+189517,sDDE,"som 2,4'- en 4,4'-DDE"
+189535,sDDT,"som 2,4'- en 4,4'-DDT"
+189579,sDDX6,"som 2,4'-, 4,4'-DDT, 2,4'-, 4,4'-DDD, 2,4'- en 4,4'-DDE"
+189597,sdrin3,"som aldrin, dieldrin en endrin"
+189615,sHCH4,"som a-, b-, c- en d-HCH"
+189633,sHpClepO,som heptachloorepoxide (som cis- en trans-)
+189651,sOCB21,som 21 organochloorhoudende bestrijdingsmiddelen
+189669,sOCB23,som 23 organochloorhoudende bestrijdingsmiddelen
+189687,sPCB7,"som 7 polychloorbifenylen PCB28, 52, 101, 118, 138, 153, 180"
+189738,sT4ClBen,som tetrachloorbenzeen-isomeren
+189843,tCldn,trans-chloordaan
