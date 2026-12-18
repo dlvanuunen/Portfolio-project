@@ -1,7 +1,7 @@
 import numpy as np
 import pandas as pd
 from pathlib import Path
-from config import COMPOUND_LIST_FILE
+from config import COMPOUND_LIST_FILE, COMPOUND_N
 
 
 def distance_km(lat1, lon1, lat2, lon2):
@@ -16,5 +16,5 @@ def distance_km(lat1, lon1, lat2, lon2):
 
 COMPOUND_LIST_PATH = Path(__file__).parent / COMPOUND_LIST_FILE
 
-def get_compound_list(n=5):
-    return pd.read_csv(COMPOUND_LIST_PATH).iloc[:n, 1].tolist()
+def get_compound_list(n=COMPOUND_N):
+    return pd.read_csv(COMPOUND_LIST_PATH).iloc[:n, 0].tolist()
