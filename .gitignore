@@ -1,16 +1,11 @@
 
 
 # Project specific, e.g. (big) datasets
-/parameters.csv
-/parameters.xlsx
-/results.csv
-/resuts.xlsx
 parameters.csv
 parameters.xlsx
 results.csv
-resuts.xlsx
+results.xlsx
 catalog_local.csv
-
 
 
 # Byte-compiled / optimized / DLL files

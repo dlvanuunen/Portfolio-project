@@ -17,4 +17,6 @@ def distance_km(lat1, lon1, lat2, lon2):
 COMPOUND_LIST_PATH = Path(__file__).parent / COMPOUND_LIST_FILE
 
 def get_compound_list(n=COMPOUND_N):
-    return pd.read_csv(COMPOUND_LIST_PATH).iloc[:n, 0].tolist()
+    compounds = pd.read_csv(COMPOUND_LIST_PATH).iloc[:, 0]
+    compounds = compounds.dropna().astype(str).str.strip().drop_duplicates()
+    return compounds.iloc[:n].tolist()
