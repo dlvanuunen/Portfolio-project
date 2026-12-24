@@ -142,6 +142,18 @@ if __name__ == "__main__":
 
     selected_metal_code = "Cu"
     filter_single_metal(ph_and_metals)
+    
+    # TO  DO:
+    # Filter single metal 
+# Connect to postgres docker db
+# Store into db.
+
+# Test reading out from db.
+# QUery data and display trough: streamlit or flask or fastapi?
+
+
+
+
 
     # print(catalog_selected_measurements.head(10))
     # params = get_data(catalog_selected_measurements)
