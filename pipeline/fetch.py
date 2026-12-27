@@ -3,8 +3,9 @@ from pathlib import Path
 import pandas as pd
 
 from utils import distance_km, get_compound_list
-
 from config import START_COORDINATES, SEARCH_DISTANCE, DATA_START_DATE, DATA_END_DATE
+from db import insert_rows, count_measurements
+
 
 lat_start, lon_start, name_start = START_COORDINATES
 
@@ -26,8 +27,8 @@ if CATALOG_FILE.exists():
 else:
     print("no local file found, getting catalog...")
     # Save locally for testing
-    # catalog = rw.get_catalog()
-    # catalog.to_csv(CATALOG_FILE, index=False, keep_default_na=False)
+    catalog = rw.get_catalog()
+    catalog.to_csv(CATALOG_FILE, index=False)
 
 
 
@@ -95,35 +96,53 @@ def get_ph_and_metals(locations, compounds):
 
 
 # Filter out locations for a selected metal, inlcudes pH measurements:
-
 def filter_single_metal(ph_and_metals, selected_metal):
 
-    ph_and_1_metal = None
-    return ph_and_1_metal
+    ph_single_metal = ph_and_metals[(ph_and_metals["Parameter.Code"]==selected_metal) | (ph_and_metals["Grootheid.Code"]=="pH") ]
+    return ph_single_metal
 
 
 
 
-
-
-
-
-def get_data(catalog_selected_measurements):
-    params = []
-    for _, row in catalog_selected_measurements.iterrows():
-        params.append({
-            "locatie_code": row["Code"],
-            "compartiment_code": row["Compartiment.Code"],
-            "grootheid_code": row["Grootheid.Code"],
-            "parameter_code": row["Parameter.Code"],
-            "hoedanigheid_code": row["Hoedanigheid.Code"],
-            "eenheid_code": row["Eenheid.Code"],
+# Removed hoedanigheid.code from params
+def get_measurements(series):
+    params = [
+        {
+            "locatie_code": r["Code"],
+            "compartiment_code": r["Compartiment.Code"],
+            "grootheid_code": r["Grootheid.Code"],
+            "parameter_code": r["Parameter.Code"],
+            "eenheid_code": r["Eenheid.Code"],
             "start_date": DATA_START_DATE,
             "end_date": DATA_END_DATE,
-            "proces_type": None  # Essential for chemical substances
-        })
+            "proces_type": "meting",
+        }
+        for _, r in series.iterrows()
+    ]
+    return rw.get_data(params=params, return_df=True)
 
-    return params
+def to_rows(data):
+    cols = [
+        "Code",            
+        "Grootheid.Code",       
+        "Parameter.Code","Parameter.Omschrijving",
+        "Parameter_Wat_Omschrijving",
+        "Hoedanigheid.Omschrijving",    
+        "Eenheid.Code",         
+        "Tijdstip",        
+        "Meetwaarde.Waarde_Alfanumeriek", 
+        "Meetwaarde.Waarde_Numeriek"
+
+    ]
+    df = data[cols].copy()
+    df["Tijdstip"] = pd.to_datetime(df["Tijdstip"], utc=True)
+    df["Meetwaarde.Waarde_Numeriek"] = pd.to_numeric(
+        df["Meetwaarde.Waarde_Numeriek"], errors="coerce")
+    df["Parameter.Code"] = df["Parameter.Code"].fillna("")
+    df["Hoedanigheid.Omschrijving"] = df["Hoedanigheid.Omschrijving"].fillna("")
+    df = df.astype(object).where(df.notna(), None)
+    return list(df.itertuples(index=False, name=None))
+
 
 
 if __name__ == "__main__":
@@ -141,10 +160,28 @@ if __name__ == "__main__":
     print(ph_and_metals)
 
     selected_metal_code = "Cu"
-    filter_single_metal(ph_and_metals)
+    df_single_metal = filter_single_metal(ph_and_metals, selected_metal_code)
+    print(df_single_metal["Grootheid.Code"].value_counts())
+
+    print(df_single_metal.head(10))
+
+    df = get_measurements(df_single_metal)
+    print(df.head(5))
+    df.to_csv("./pipeline/data/test_results.csv", sep ='\t')
+
+    rows = to_rows(df)
+    print(count_measurements())   # expect 10
+    insert_rows(rows)
+    print(count_measurements())   # still 10
     
-    # TO  DO:
-    # Filter single metal 
+
+
+
+
+
+
+
+# 
 # Connect to postgres docker db
 # Store into db.
 
