@@ -121,6 +121,7 @@ def get_measurements(series):
     ]
     return rw.get_data(params=params, return_df=True)
 
+# Convert to rows in order to insert into db (could have used SQL alchemy here but wanted to only rely in psycop)
 def to_rows(data):
     cols = [
         "Code",            
@@ -174,23 +175,3 @@ if __name__ == "__main__":
     insert_rows(rows)
     print(count_measurements())   # still 10
     
-
-
-
-
-
-
-
-# 
-# Connect to postgres docker db
-# Store into db.
-
-# Test reading out from db.
-# QUery data and display trough: streamlit or flask or fastapi?
-
-
-
-
-
-    # print(catalog_selected_measurements.head(10))
-    # params = get_data(catalog_selected_measurements)

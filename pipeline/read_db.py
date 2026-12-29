@@ -11,7 +11,82 @@ def query(sql, params=None):
         return pd.DataFrame(cur.fetchall(), columns=cols)
 
 
+
+# Get available compounds.
+
+def read_available_compounds():
+
+    sql = """SELECT DISTINCT parameter
+             FROM measurements
+             WHERE TRIM(parameter) <> ''
+             ORDER BY parameter"""
+
+    with get_conn() as con, con.cursor() as cur:
+        cur.execute(sql)
+        return [row[0] for row in cur.fetchall()]
+
+
+def read_available_locations():
+
+    sql = """SELECT DISTINCT location
+            FROM measurements
+            WHERE TRIM(location) <> ''
+            ORDER BY location"""
+
+    with get_conn() as con, con.cursor() as cur:
+        cur.execute(sql)
+        return [row[0] for row in cur.fetchall()]
+
+
+
+def read_selected_compound(compound):
+
+    sql = """SELECT *
+                FROM measurements
+                WHERE parameter = %s
+                ORDER BY ts ASC"""
+    params = compound, 
+    
+    with get_conn() as con, con.cursor() as cur:
+        cur.execute(sql, params)
+    
+        cols = [c.name for c in cur.description]
+        return pd.DataFrame(cur.fetchall(), columns=cols)
+
+
+
+def read_selected_location(location):
+
+    sql = """SELECT *
+                FROM measurements
+                WHERE location = %s
+                ORDER BY ts ASC"""
+    params = location, 
+    
+    with get_conn() as con, con.cursor() as cur:
+        cur.execute(sql, params)
+    
+        cols = [c.name for c in cur.description]
+        return pd.DataFrame(cur.fetchall(), columns=cols)
+
+
+
+
+
+
+
+
 if __name__ == "__main__":
+    # compounds = read_available_compounds()
+    # print(f"There are: {len(compounds)} available compounds, namely: {', '.join(compounds)}")
 
 
-    print(query("SELECT * FROM measurements WHERE parameter = 'Cu'   ORDER BY ts DESC LIMIT 10"))
+    # locations = read_available_locations()
+    # print(f"There are: {len(locations)} available locations, namely: {', '.join(locations)}")
+
+    data = read_selected_compound("Cu")
+    print(data.head(30))
+
+
+
+    # print(query("SELECT * FROM measurements WHERE parameter = 'Cu'   ORDER BY ts DESC LIMIT 10"))

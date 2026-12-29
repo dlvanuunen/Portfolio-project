@@ -1,8 +1,15 @@
 import psycopg
+import pandas as pd
 import os
 from dotenv import load_dotenv
 
 load_dotenv()
+
+
+# =============================================================================
+#  Init Connection
+#  And create table if not exists
+# =============================================================================
 
 def get_conn():
     return psycopg.connect(
@@ -30,6 +37,18 @@ CREATE TABLE IF NOT EXISTS measurements (
 );
 """
 
+
+def init_db():
+    with get_conn() as conn:
+        conn.execute(CREATE_SQL)
+
+
+# =============================================================================
+#  DATA INSERTION
+#  And create table if not exists
+# =============================================================================
+
+
 INSERT_SQL = """
 INSERT INTO measurements
     (location, grootheid, parameter, parameter_omschrijving,
@@ -38,19 +57,64 @@ INSERT INTO measurements
 VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
 ON CONFLICT DO NOTHING
 """
-def init_db():
-    with get_conn() as conn:
-        conn.execute(CREATE_SQL)
+
 
 def insert_rows(rows):
-      with get_conn() as con, con.cursor() as cur:
+    with get_conn() as con, con.cursor() as cur:
         cur.executemany(INSERT_SQL, rows)
 
+
+# =============================================================================
+#  DATA ACCESS
+#  Read functions for the Streamlit dashboard and its plots
+# =============================================================================
 
 def count_measurements():
     with get_conn() as con:
         return con.execute("SELECT COUNT(*) FROM measurements").fetchone()[0]
 
+
+# Get available compounds as list.
+def read_available_compounds():
+
+    sql = """SELECT DISTINCT parameter
+             FROM measurements
+             WHERE TRIM(parameter) <> ''
+             ORDER BY parameter"""
+
+    with get_conn() as con, con.cursor() as cur:
+        cur.execute(sql)
+        return [row[0] for row in cur.fetchall()]
+
+# Get available locations as list
+
+
+def read_available_locations():
+
+    sql = """SELECT DISTINCT location
+            FROM measurements
+            WHERE TRIM(location) <> ''
+            ORDER BY location"""
+
+    with get_conn() as con, con.cursor() as cur:
+        cur.execute(sql)
+        return [row[0] for row in cur.fetchall()]
+
+
+# Get dataframe with only measurements of selected compound
+def read_selected_compound(compound):
+
+    sql = """SELECT *
+                FROM measurements
+                WHERE parameter = %s
+                ORDER BY ts ASC"""
+    params = compound,
+
+    with get_conn() as con, con.cursor() as cur:
+        cur.execute(sql, params)
+
+        cols = [c.name for c in cur.description]
+        return pd.DataFrame(cur.fetchall(), columns=cols)
 
 
 if __name__ == "__main__":
