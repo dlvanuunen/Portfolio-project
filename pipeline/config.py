@@ -8,3 +8,6 @@ COMPOUND_N = None
 
 DATA_START_DATE = "2026-01-01"
 DATA_END_DATE = "2026-12-01" 
+
+# Streamlit cache time
+TTL =600

@@ -1,77 +1,81 @@
 # Small read script for testing connection and querying the database
 import pandas as pd
-from db import get_conn
+import db
 
 
 def query(sql, params=None):
 
-    with get_conn() as con, con.cursor() as cur:
+    with db.get_conn() as con, con.cursor() as cur:
         cur.execute(sql, params)
         cols = [c.name for c in cur.description]
         return pd.DataFrame(cur.fetchall(), columns=cols)
 
 
 
-# Get available compounds.
-
-def read_available_compounds():
-
-    sql = """SELECT DISTINCT parameter
-             FROM measurements
-             WHERE TRIM(parameter) <> ''
-             ORDER BY parameter"""
-
-    with get_conn() as con, con.cursor() as cur:
-        cur.execute(sql)
-        return [row[0] for row in cur.fetchall()]
 
 
-def read_available_locations():
-
-    sql = """SELECT DISTINCT location
-            FROM measurements
-            WHERE TRIM(location) <> ''
-            ORDER BY location"""
-
-    with get_conn() as con, con.cursor() as cur:
-        cur.execute(sql)
-        return [row[0] for row in cur.fetchall()]
+# =============================================================================
+#  MOVED TO
+#  db.py
+# =============================================================================
 
 
+# # Get available compounds.
 
-def read_selected_compound(compound):
+# def read_available_compounds():
 
-    sql = """SELECT *
-                FROM measurements
-                WHERE parameter = %s
-                ORDER BY ts ASC"""
-    params = compound, 
+#     sql = """SELECT DISTINCT parameter
+#              FROM measurements
+#              WHERE TRIM(parameter) <> ''
+#              ORDER BY parameter"""
+
+#     with db.get_conn() as con, con.cursor() as cur:
+#         cur.execute(sql)
+#         return [row[0] for row in cur.fetchall()]
+
+
+# def read_available_locations():
+
+#     sql = """SELECT DISTINCT location
+#             FROM measurements
+#             WHERE TRIM(location) <> ''
+#             ORDER BY location"""
+
+#     with db.get_conn() as con, con.cursor() as cur:
+#         cur.execute(sql)
+#         return [row[0] for row in cur.fetchall()]
+
+
+
+# def read_selected_compound(compound):
+
+#     sql = """SELECT *
+#                 FROM measurements
+#                 WHERE parameter = %s
+#                 ORDER BY ts ASC"""
+#     params = compound, 
     
-    with get_conn() as con, con.cursor() as cur:
-        cur.execute(sql, params)
+#     with db.get_conn() as con, con.cursor() as cur:
+#         cur.execute(sql, params)
     
-        cols = [c.name for c in cur.description]
-        return pd.DataFrame(cur.fetchall(), columns=cols)
+#         cols = [c.name for c in cur.description]
+#         return pd.DataFrame(cur.fetchall(), columns=cols)
 
 
 
-def read_selected_location(location):
+# def read_selected_location(location):
 
-    sql = """SELECT *
-                FROM measurements
-                WHERE location = %s
-                ORDER BY ts ASC"""
-    params = location, 
+#     sql = """SELECT *
+#                 FROM measurements
+#                 WHERE location = %s
+#                 ORDER BY ts ASC"""
+#     params = location, 
     
-    with get_conn() as con, con.cursor() as cur:
-        cur.execute(sql, params)
+#     with db.get_conn() as con, con.cursor() as cur:
+#         cur.execute(sql, params)
     
-        cols = [c.name for c in cur.description]
-        return pd.DataFrame(cur.fetchall(), columns=cols)
-
-
-
-
+#         cols = [c.name for c in cur.description]
+#         return pd.DataFrame(cur.fetchall(), columns=cols)
 
 
 
@@ -84,8 +88,19 @@ if __name__ == "__main__":
     # locations = read_available_locations()
     # print(f"There are: {len(locations)} available locations, namely: {', '.join(locations)}")
 
-    data = read_selected_compound("Cu")
-    print(data.head(30))
+    # data = read_selected_compound("Cu")
+    # print(data.head(30))
+
+    with db.get_conn() as con, con.cursor() as cur:
+        cur.execute("SELECT grootheid, COUNT(*) FROM measurements GROUP BY grootheid")
+        print(cur.fetchall())
+
+
+    data = db.read_selected_compound("test")
+    print(data)
+
+    data.to_csv("./pipeline/data/read_selected_compound_results.csv", sep="\t")
+
 
 
 

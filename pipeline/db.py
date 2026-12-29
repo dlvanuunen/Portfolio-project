@@ -45,7 +45,7 @@ def init_db():
 
 # =============================================================================
 #  DATA INSERTION
-#  And create table if not exists
+#  Insert rows, only insert unique 
 # =============================================================================
 
 
@@ -106,7 +106,7 @@ def read_selected_compound(compound):
 
     sql = """SELECT *
                 FROM measurements
-                WHERE parameter = %s
+                WHERE (parameter = %s OR grootheid = 'pH')
                 ORDER BY ts ASC"""
     params = compound,
 
@@ -117,7 +117,15 @@ def read_selected_compound(compound):
         return pd.DataFrame(cur.fetchall(), columns=cols)
 
 
+
+
+
+
 if __name__ == "__main__":
 
     init_db()
     print("Connected? rows:", count_measurements())
+
+    df = read_selected_compound("Cu")
+    print(len(df))
+    print(df.head())
