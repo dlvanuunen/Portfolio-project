@@ -7,8 +7,8 @@ def query(sql, params=None):
 
     with db.get_conn() as con, con.cursor() as cur:
         cur.execute(sql, params)
-        cols = [c.name for c in cur.description]
-        return pd.DataFrame(cur.fetchall(), columns=cols)
+        # cols = [c.name for c in cur.description]
+        # return pd.DataFrame(cur.fetchall(), columns=cols)
 
 
 
@@ -81,6 +81,29 @@ def query(sql, params=None):
 
 
 if __name__ == "__main__":
+
+    sql="""ALTER TABLE measurements
+    ADD COLUMN type text GENERATED ALWAYS AS
+        (COALESCE(NULLIF(parameter, ''), grootheid)) STORED;"""
+
+
+    sql="""ALTER TABLE measurements DROP COLUMN compound;"""
+
+    query(sql)
+
+
+    # df = db.read_selected_data("Cu")
+    # print("DF only filter copper:")
+    # print(df.head(20))
+
+   
+    # df=db.read_selected_data("Cu", "brienenoord" )
+    # print("DF filter copper and location:")
+    # print(df.head(20))
+
+
+
+
     # compounds = read_available_compounds()
     # print(f"There are: {len(compounds)} available compounds, namely: {', '.join(compounds)}")
 
@@ -91,15 +114,14 @@ if __name__ == "__main__":
     # data = read_selected_compound("Cu")
     # print(data.head(30))
 
-    with db.get_conn() as con, con.cursor() as cur:
-        cur.execute("SELECT grootheid, COUNT(*) FROM measurements GROUP BY grootheid")
-        print(cur.fetchall())
 
-
-    data = db.read_selected_compound("test")
-    print(data)
-
-    data.to_csv("./pipeline/data/read_selected_compound_results.csv", sep="\t")
+# Test
+    # with db.get_conn() as con, con.cursor() as cur:
+    #     cur.execute("SELECT grootheid, COUNT(*) FROM measurements GROUP BY grootheid")
+    #     print(cur.fetchall())
+    # data = db.read_selected_compound("test")
+    # print(data)
+    # data.to_csv("./pipeline/data/read_selected_compound_results.csv", sep="\t")
 
 
 

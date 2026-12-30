@@ -33,6 +33,9 @@ CREATE TABLE IF NOT EXISTS measurements (
     ts                          timestamptz NOT NULL,
     value_alfanumeriek          text,
     value                       double precision,
+    type                    text GENERATED ALWAYS AS
+    (COALESCE(NULLIF(parameter, ''), grootheid)) STORED,
+
     UNIQUE (location, grootheid, parameter, hoedanigheid, ts)
 );
 """
@@ -115,6 +118,31 @@ def read_selected_compound(compound):
 
         cols = [c.name for c in cur.description]
         return pd.DataFrame(cur.fetchall(), columns=cols)
+
+def read_selected_data(compound, location=None):
+    
+    # Build
+    sql = """SELECT location, grootheid, parameter, unit, ts, value
+                FROM measurements
+                WHERE (parameter = %s OR grootheid = 'pH')
+               """
+    params = compound,
+    if location is not None:
+       sql += " AND location = %s"
+       params += (location,)  
+    sql += " ORDER BY ts ASC"
+
+
+    with get_conn() as con, con.cursor() as cur:
+        cur.execute(sql, params)
+
+        cols = [c.name for c in cur.description]
+        return pd.DataFrame(cur.fetchall(), columns=cols)
+
+
+
+
+    
 
 
 
