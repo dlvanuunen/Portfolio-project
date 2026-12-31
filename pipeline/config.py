@@ -1,6 +1,6 @@
 import pandas as pd
 
-SEARCH_DISTANCE = 20
+SEARCH_DISTANCE = 30
 START_COORDINATES = (52.011767442122455, 4.710612842014298 , "Gouda")
 
 COMPOUND_LIST_FILE = "data/metals.csv"
@@ -8,6 +8,3 @@ COMPOUND_N = None
 
 DATA_START_DATE = "2026-01-01"
 DATA_END_DATE = "2026-12-01" 
-
-# Streamlit cache time
-TTL =600

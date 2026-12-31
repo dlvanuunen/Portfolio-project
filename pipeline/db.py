@@ -35,8 +35,11 @@ CREATE TABLE IF NOT EXISTS measurements (
     value                       double precision,
     type                    text GENERATED ALWAYS AS
     (COALESCE(NULLIF(parameter, ''), grootheid)) STORED,
+    status                      text        DEFAULT 'Ongecontroleerd',
 
-    UNIQUE (location, grootheid, parameter, hoedanigheid, ts)
+    UNIQUE NULLS NOT DISTINCT
+    (location, grootheid, parameter, hoedanigheid, ts, status,
+     value, value_alfanumeriek)
 );
 """
 
@@ -56,8 +59,8 @@ INSERT_SQL = """
 INSERT INTO measurements
     (location, grootheid, parameter, parameter_omschrijving,
      parameter_wat_omschrijving, hoedanigheid, unit, ts,
-     value_alfanumeriek, value)
-VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+     value_alfanumeriek, value, status)
+VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
 ON CONFLICT DO NOTHING
 """
 
@@ -122,15 +125,21 @@ def read_selected_compound(compound):
 def read_selected_data(compound, location=None):
     
     # Build
-    sql = """SELECT location, grootheid, parameter, unit, ts, value
-                FROM measurements
-                WHERE (parameter = %s OR grootheid = 'pH')
-               """
-    params = compound,
+    sql = """SELECT location, grootheid, parameter, hoedanigheid, unit, ts,
+                    AVG(value)::float AS value
+             FROM measurements
+             WHERE (parameter = %s OR grootheid = 'pH')
+               AND status = 'Gecontroleerd'
+               AND value < %s
+          """
+    params = [compound, 999_999]
+
     if location is not None:
-       sql += " AND location = %s"
-       params += (location,)  
-    sql += " ORDER BY ts ASC"
+        sql += " AND location = %s"
+        params.append(location)
+
+    sql += """ GROUP BY location, grootheid, parameter, hoedanigheid, unit, ts
+               ORDER BY ts"""
 
 
     with get_conn() as con, con.cursor() as cur:

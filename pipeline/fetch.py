@@ -2,9 +2,9 @@ import rws_waterinfo as rw
 from pathlib import Path
 import pandas as pd
 
-from utils import distance_km, get_compound_list
-from config import START_COORDINATES, SEARCH_DISTANCE, DATA_START_DATE, DATA_END_DATE
-from db import insert_rows, count_measurements
+from pipeline.utils import distance_km, get_compound_list
+from pipeline.config import START_COORDINATES, SEARCH_DISTANCE, DATA_START_DATE, DATA_END_DATE
+from pipeline.db import insert_rows, count_measurements
 
 
 lat_start, lon_start, name_start = START_COORDINATES
@@ -132,7 +132,8 @@ def to_rows(data):
         "Eenheid.Code",         
         "Tijdstip",        
         "Meetwaarde.Waarde_Alfanumeriek", 
-        "Meetwaarde.Waarde_Numeriek"
+        "Meetwaarde.Waarde_Numeriek",
+        "WaarnemingMetadata.Statuswaarde"
 
     ]
     df = data[cols].copy()
@@ -141,6 +142,7 @@ def to_rows(data):
         df["Meetwaarde.Waarde_Numeriek"], errors="coerce")
     df["Parameter.Code"] = df["Parameter.Code"].fillna("")
     df["Hoedanigheid.Omschrijving"] = df["Hoedanigheid.Omschrijving"].fillna("")
+    df["WaarnemingMetadata.Statuswaarde"] = df["WaarnemingMetadata.Statuswaarde"].fillna("Ongecontroleerd")
     df = df.astype(object).where(df.notna(), None)
     return list(df.itertuples(index=False, name=None))
 
@@ -155,23 +157,24 @@ if __name__ == "__main__":
     selected_locations = filter_locations_by_distance(locations)
     selected_compounds = get_compound_list()
 
-    # print(selected_locations, selected_compounds)
-    # catalog_selected_measurements = filter_catalog_measurements(selected_locations, selected_compounds)
     ph_and_metals = get_ph_and_metals(selected_locations, selected_compounds)
-    print(ph_and_metals)
 
-    selected_metal_code = "Cu"
-    df_single_metal = filter_single_metal(ph_and_metals, selected_metal_code)
-    print(df_single_metal["Grootheid.Code"].value_counts())
 
-    print(df_single_metal.head(10))
+    # SINGLE METAL, FOR TESTING PURPOSES
+    # selected_metal_code = "Cu"
+    # df_single_metal = filter_single_metal(ph_and_metals, selected_metal_code)
+    # print(df_single_metal["Grootheid.Code"].value_counts())
+    # print(df_single_metal.head(10))
+    # df = get_measurements(df_single_metal)
 
-    df = get_measurements(df_single_metal)
+    df = get_measurements(ph_and_metals)
+    print(df.groupby(["Parameter.Code"], dropna=False).size())
     print(df.head(5))
-    df.to_csv("./pipeline/data/test_results.csv", sep ='\t')
+
+
+    df.to_csv("./pipeline/data/test_results_selected_metals.csv", sep ='\t')
 
     rows = to_rows(df)
-    print(count_measurements())   # expect 10
     insert_rows(rows)
     print(count_measurements())   # still 10
     

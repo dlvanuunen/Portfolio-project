@@ -1,9 +1,11 @@
-# Small read script for testing connection and querying the database
+# Small python file for testing DB connection and queries
 import pandas as pd
-import db
+import pipeline.db as db
 
 
 def query(sql, params=None):
+
+
 
     with db.get_conn() as con, con.cursor() as cur:
         cur.execute(sql, params)
@@ -18,6 +20,7 @@ def query(sql, params=None):
 #  MOVED TO
 #  db.py
 # =============================================================================
+
 
 
 # # Get available compounds.
@@ -82,14 +85,30 @@ def query(sql, params=None):
 
 if __name__ == "__main__":
 
-    sql="""ALTER TABLE measurements
-    ADD COLUMN type text GENERATED ALWAYS AS
-        (COALESCE(NULLIF(parameter, ''), grootheid)) STORED;"""
+
+    # TESTING SUPABASE
+    # db.count_measurements()
+    # db.init_db()
+    db.count_measurements()
 
 
-    sql="""ALTER TABLE measurements DROP COLUMN compound;"""
+    # df = db.read_selected_data("Cu")
+    # keys = ["location", "grootheid", "parameter", "hoedanigheid", "unit", "ts"]
+    # print(df.duplicated(keys).sum())    # should be 0
+    # print(df["hoedanigheid"].unique())
 
-    query(sql)
+
+    # sql="""ALTER TABLE measurements
+    # ADD COLUMN type text GENERATED ALWAYS AS
+    #     (COALESCE(NULLIF(parameter, ''), grootheid)) STORED;"""
+
+
+    # sql="""ALTER TABLE measurements DROP COLUMN compound;"""
+
+
+    # sql="""DROP TABLE measurements"""
+
+    # query(sql)
 
 
     # df = db.read_selected_data("Cu")

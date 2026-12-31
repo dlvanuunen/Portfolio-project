@@ -7,6 +7,7 @@ results.csv
 results.xlsx
 catalog_local.csv
 data/
+old/
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
