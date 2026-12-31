@@ -1,5 +1,7 @@
 
 import streamlit as st
+
+st.secrets.load_if_toml_exists()
 import pipeline.db as db
 
 TTL = 600  # seconds
