@@ -13,6 +13,6 @@ Skills learned:
 
 ## ⚙️ How it works
 
-- **Data ingestion** – `fetch.py` selects locations within a set distance (in km) of the coordinates in `config.py` and reads the metals of interest from `metals.csv`. It filters the `rws-waterinfo` catalogue to locations listing both pH and at least one of those metals, then fetches, cleans and stores their measurements.
-- **Database** – Stores measurements in **PostgreSQL** on **Supabase**, including sample type (total or filtered), with a unique constraint to prevent duplicates.
-- **Dashboard** – Select a **metal** and **location** to view pH alongside total and dissolved concentrations over time. Repeat values are averaged.
+- **Data ingestion** – `fetch.py` selects locations within a set distance (in km) of the coordinates in `config.py` and reads the metals of interest from `metals.csv`. It filters the `rws-waterinfo` catalogue to locations listing both pH and at least one of those metals, then fetches and stores their measurements.
+- **Database** – The pulled measurement data is stored in a **PostgreSQL** database on **Supabase**, with a constraint (unique) to prevent duplicates.
+- **Dashboard** – Select a **metal** and **location** to view pH alongside total and dissolved concentrations over time. If multiple measurements are present on a single timestamp the result is averaged.
